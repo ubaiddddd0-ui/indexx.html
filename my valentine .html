@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Princess 💜</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+:root { 
+    --pink-glow: 0 0 20px #ffb6d5; 
+    --text-color: #7a2a4d; 
+    --accent-pink: #ff85b2;
+    /* Ek dum saaf Light Pink background */
+    --bg-color: #ffeef4; 
+}
+body { 
+    margin: 0; 
+    padding: 0;
+    overflow: hidden; 
+    font-family: 'Poppins', sans-serif; 
+    /* Gradient hata kar Solid Color kar diya taake corners dark na hon */
+    background-color: var(--bg-color) !important; 
+    color: var(--text-color); 
+    height: 100vh; 
+    width: 100vw; 
+}
+
+#message-box-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 200;
+  width: 85%;
+  max-width: 400px;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+#message { 
+  background: rgba(255, 255, 255, 0.95); 
+  backdrop-filter: blur(10px); 
+  border: 2px solid rgba(255, 133, 178, 0.3); 
+  padding: 35px 25px; 
+  border-radius: 30px; 
+  display: none; 
+  box-shadow: 0 10px 30px rgba(255, 182, 213, 0.5); 
+  text-align: center; 
+  pointer-events: auto;
+  transition: all 0.5s ease-in-out;
+}
+
+.special-name {
+  font-family: 'Dancing Script', cursive;
+  font-size: 34px;
+  display: block;
+  margin-top: 10px;
+  background: linear-gradient(90deg, #ff5fa2, #7a2a4d, #ff5fa2);
+  background-size: 200%;
+  animation: shimmer 2s infinite linear;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@keyframes shimmer { 0% { background-position: -200%; } 100% { background-position: 200%; } }
+
+#message::before, #message::after { content: '🎀'; position: absolute; font-size: 35px; top: -25px; }
+#message::before { left: -15px; transform: rotate(-20deg); }
+#message::after { right: -15px; transform: rotate(20deg); }
+
+.screen { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; flex-direction: column; text-align: center; padding: 20px; box-sizing: border-box; transition: 1s; z-index: 2; }
+.hidden { display: none !important; }
+
+.flower-bg { position: absolute; top: -50px; font-size: 22px; opacity: 0.6; animation: fall linear forwards; z-index: 1; pointer-events: none; }
+.lock { font-size: 80px; filter: drop-shadow(0 5px 15px rgba(255,133,178,0.5)); animation: beat 1.2s infinite; margin-bottom: 15px; }
+
+@keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+
+button { 
+    padding: 14px 28px; 
+    border: none;
+    border-radius: 50px; 
+    background: var(--accent-pink); 
+    color: white; 
+    cursor: pointer; 
+    transition: 0.3s; 
+    font-weight: 600; 
+    width: 260px; 
+    margin-top: 20px;
+    box-shadow: 0 6px 15px rgba(255, 133, 178, 0.3);
+}
+button:hover { background: #ff5fa2; transform: translateY(-3px); }
+
+#direct-text { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 90%; text-align: center; font-size: 23px; opacity: 0; transition: 2s; z-index: 10; pointer-events: none; }
+.fade-hint { font-size: 15px; opacity: 0.6; display: block; margin-top: 18px; font-style: italic; color: #a35d7a; }
+
+.heart { position: absolute; top: -100px; font-size: 45px; cursor: pointer; filter: drop-shadow(0 5px 10px rgba(255, 95, 162, 0.2)); animation: fall 7s linear forwards; z-index: 50; }
+.big-heart { font-size: 150px; cursor: pointer; filter: drop-shadow(0 10px 25px rgba(255, 133, 178, 0.5)); animation: bigBeat 2s infinite; position: absolute; z-index: 150; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+
+@keyframes bigBeat { 0%, 100% { transform: translate(-50%, -50%) scale(1); } 50% { transform: translate(-50%, -50%) scale(1.1); } }
+@keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+.shake { animation: shake 0.5s; }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-12px); } 75% { transform: translateX(12px); } }
+</style>
+</head>
+
+<body>
+
+<<audio id="bgMusic" loop preload="auto">
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+
+<div id="flower-layer"></div>
+
+<div class="screen" id="lock-screen">
+  <div id="lock-icon" class="lock">💗🔒</div>
+  <h1 id="lock-title" style="font-weight: 600;">Princess, Only You...</h1>
+  <p id="lock-sub" style="opacity: 0.7;">can open my heart</p>
+  <div id="initial-btn">
+    <button onclick="startExperience()">Try to unlock my heart 💖</button>
+  </div>
+  <div class="hidden" id="choices" style="margin-top:20px;">
+    <p id="choice-ques" style="margin-bottom:12px; font-weight: 600;">Mein aapka kya lagta hun?</p>
+    <button onclick="wrongAns()">Miya G 🤴🏻</button><br>
+    <button onclick="wrongAns()">Daddy 🦁</button><br>
+    <button onclick="correctAns()">Each and everything ♾️🫀</button>
+  </div>
+</div>
+
+<div id="direct-text">
+    <span style="color: #ff5fa2; font-weight: 600;">You have entered my heart❤️</span><br>
+    Jo aapko humne class 6 mein dediya tha.
+    <span class="fade-hint">click on hearts</span>
+</div>
+
+<div id="message-box-container">
+    <div id="message"></div>
+</div>
+
+<div class="screen hidden" id="final-screen" style="opacity:0;">
+    <h1 style="color: #ff5fa2; font-size: 34px; font-weight: 600;">I love you so much Arika❤️</h1>
+    <p style="opacity:0.8; letter-spacing: 2px;">FOREVER & ALWAYS ✨</p>
+</div>
+
+<script>
+const compliments = [
+  "Aap Meri princess hain 👸🏻", "Aap Meri jaan hain 💗", "Aap Mera sab kuch hain 🫀",
+  "Aap sirf Meri hain ❤️", "Aap Mera better half hain 💕", "Aap Meri life hain 💖",
+  "Aap <span class='special-name'>ARIKA UBAID</span> hain ♾️💟"
+];
+
+let index = 0;
+let rainInterval;
+let complimentsDone = false;
+let currentMsgTimeout;
+const music = document.getElementById("bgMusic");
+
+setInterval(() => {
+    const f = document.createElement("div");
+    f.className = "flower-bg";
+    f.innerHTML = ["🌸", "🌺", "🌷", "✨"][Math.floor(Math.random()*4)];
+    f.style.left = Math.random() * 100 + "%";
+    f.style.animationDuration = (7 + Math.random() * 6) + "s";
+    document.getElementById('flower-layer').appendChild(f);
+    setTimeout(() => f.remove(), 12000);
+}, 700);
+
+function startExperience() {
+  music.volume = 0.4;
+  music.play().catch(e => console.log("Music error"));
+  document.getElementById('initial-btn').classList.add('hidden');
+  document.getElementById('choices').classList.remove('hidden');
+}
+
+function wrongAns() {
+  const screen = document.getElementById('lock-screen');
+  const icon = document.getElementById('lock-icon');
+  const ques = document.getElementById('choice-ques');
+  screen.classList.add('shake');
+  icon.innerHTML = "💔";
+  ques.innerText = "Try again, Princess";
+  setTimeout(() => {
+    screen.classList.remove('shake');
+    icon.innerHTML = "💗🔒";
+    ques.innerText = "Mein aapka kya lagta hun?";
+  }, 3000);
+}
+
+function correctAns() {
+  document.getElementById('lock-screen').style.opacity = "0";
+  setTimeout(() => {
+    document.getElementById('lock-screen').classList.add('hidden');
+    document.getElementById('direct-text').style.opacity = "1";
+    setTimeout(() => { document.getElementById('direct-text').style.opacity = "0"; }, 6500);
+    startRain();
+  }, 1000);
+}
+
+function startRain() { rainInterval = setInterval(createHeart, 900); }
+
+function showMessage(text, isLast = false, isSpecial = false) {
+  const m = document.getElementById("message");
+  clearTimeout(currentMsgTimeout);
+  m.innerHTML = text;
+  m.style.display = "block"; m.style.opacity = "1";
+  const waitTime = isSpecial ? 8000 : 6000;
+  currentMsgTimeout = setTimeout(() => {
+    m.style.opacity = "0";
+    setTimeout(() => { 
+        if(m.style.opacity == "0") {
+            m.style.display = "none";
+            if(isLast) showSpecialHeart();
+        }
+    }, 500);
+  }, waitTime);
+}
+
+function createHeart() {
+  if (complimentsDone) return;
+  const h = document.createElement("div");
+  h.className = "heart"; h.innerHTML = "❤️";
+  h.style.left = (10 + Math.random() * 80) + "%";
+  document.body.appendChild(h);
+  h.onclick = () => {
+    h.remove();
+    if (index < compliments.length) {
+      const isLast = (index === compliments.length - 1);
+      showMessage(compliments[index++], isLast);
+      if (isLast) { complimentsDone = true; clearInterval(rainInterval); }
+    }
+  };
+}
+
+function showSpecialHeart() {
+  const h = document.createElement("div");
+  h.className = "big-heart"; h.innerHTML = "💖";
+  document.body.appendChild(h);
+  h.onclick = () => {
+    h.remove();
+    showMessage("<b style='font-size:22px; color: #ff5fa2;'>Arika ❤️</b><br><br>Aap meri zindagi ka sabse khoobsurat hissa ho.<br>Main aapke bagair adhoora hoon.<br><br><span style='color:#a35d7a; font-weight:bold;'>You will always be mine ♾️</span>", false, true);
+    setTimeout(() => {
+        const final = document.getElementById('final-screen');
+        final.classList.remove('hidden');
+        setTimeout(() => final.style.opacity = "1", 100);
+    }, 9000); 
+  };
+}
+</script>
+</body>
+</html>
